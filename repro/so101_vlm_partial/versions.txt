@@ -1,0 +1,2 @@
+torch: 2.7.0a0+79aa17489c.nv25.04
+transformers: 4.51.3

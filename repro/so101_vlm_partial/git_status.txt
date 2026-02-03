@@ -1,0 +1,10 @@
+## main...origin/main
+ M gr00t/configs/finetune_config.py
+ M gr00t/configs/model/gr00t_n1d6.py
+ M gr00t/experiment/launch_finetune.py
+ M gr00t/model/gr00t_n1d6/setup.py
+ M gr00t/model/modules/eagle_backbone.py
+ M gr00t/model/modules/nvidia/Eagle-Block2A-2B-v2/config.json
+ M gr00t/model/modules/nvidia/Eagle-Block2A-2B-v2/configuration_eagle3_vl.py
+ M gr00t/model/modules/nvidia/Eagle-Block2A-2B-v2/modeling_eagle3_vl.py
+?? examples/SO101/
