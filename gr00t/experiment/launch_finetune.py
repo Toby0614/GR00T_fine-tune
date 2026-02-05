@@ -57,6 +57,8 @@ if __name__ == "__main__":
     config.model.tune_llm = ft_config.tune_llm
     config.model.tune_visual = ft_config.tune_visual
     config.model.tune_top_llm_layers = ft_config.tune_top_llm_layers
+    config.model.use_llm_lora = ft_config.use_llm_lora
+    config.model.use_backbone_lora = ft_config.use_backbone_lora
     config.model.tune_projector = ft_config.tune_projector
     config.model.tune_diffusion_model = ft_config.tune_diffusion_model
     config.model.state_dropout_prob = ft_config.state_dropout_prob

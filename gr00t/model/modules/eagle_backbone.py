@@ -16,6 +16,8 @@ class EagleBackbone(torch.nn.Module):
         use_flash_attention: bool = False,
         projector_dim: int = -1,
         load_bf16: bool = False,
+        use_llm_lora: int = 0,
+        use_backbone_lora: int = 0,
         tune_top_llm_layers: int = 0,
         trainable_params_fp32: bool = False,
         transformers_loading_kwargs: dict = {},
@@ -29,6 +31,8 @@ class EagleBackbone(torch.nn.Module):
         """
 
         super().__init__()
+        self.use_llm_lora = use_llm_lora
+        self.use_backbone_lora = use_backbone_lora
 
         if model_name == "nvidia/Eagle-Block2A-2B-v2":
             # Enforce required settings for this backbone.
@@ -36,6 +40,8 @@ class EagleBackbone(torch.nn.Module):
             load_bf16 = True
             eagle_path = os.path.join(os.path.dirname(__file__), "nvidia", "Eagle-Block2A-2B-v2")
             config = AutoConfig.from_pretrained(eagle_path, trust_remote_code=True)
+            config.use_llm_lora = use_llm_lora
+            config.use_backbone_lora = use_backbone_lora
             self.model = AutoModel.from_config(config, trust_remote_code=True)
         else:
             raise ValueError(f"Model {model_name} not supported")
@@ -101,6 +107,17 @@ class EagleBackbone(torch.nn.Module):
             return lm.layers
         return None
 
+    def _restrict_lora_to_top_layers(self, llm_layers, tune_top_llm_layers: int):
+        """Disable LoRA params for lower LLM layers."""
+        if tune_top_llm_layers <= 0 or llm_layers is None:
+            return
+        if tune_top_llm_layers >= len(llm_layers):
+            return
+        for layer in llm_layers[:-tune_top_llm_layers]:
+            for name, param in layer.named_parameters():
+                if "lora_" in name:
+                    param.requires_grad = False
+
     def set_trainable_parameters(self, tune_llm: bool, tune_visual: bool, tune_top_llm_layers: int):
         self.tune_llm = tune_llm
         self.tune_visual = tune_visual
@@ -122,6 +139,8 @@ class EagleBackbone(torch.nn.Module):
             llm_layers = self._get_llm_layers()
             if llm_layers is None:
                 print("Warning: Unable to locate LLM layers; skipping top-layer tuning.")
+            elif self.use_llm_lora:
+                self._restrict_lora_to_top_layers(llm_layers, tune_top_llm_layers)
             else:
                 for layer in llm_layers[-tune_top_llm_layers:]:
                     for param in layer.parameters():

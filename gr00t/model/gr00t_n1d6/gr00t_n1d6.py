@@ -446,6 +446,8 @@ class Gr00tN1d6(PreTrainedModel):
             reproject_vision=config.reproject_vision,
             use_flash_attention=config.use_flash_attention,
             load_bf16=config.load_bf16,
+            use_llm_lora=config.use_llm_lora,
+            use_backbone_lora=config.use_backbone_lora,
             tune_top_llm_layers=config.tune_top_llm_layers,
             trainable_params_fp32=config.backbone_trainable_params_fp32,
             transformers_loading_kwargs=transformers_loading_kwargs,

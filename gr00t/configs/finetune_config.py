@@ -41,6 +41,12 @@ class FinetuneConfig:
     tune_top_llm_layers: int = 4
     """Number of top LLM layers to tune when `tune_llm` is False."""
 
+    use_llm_lora: int = 0
+    """LoRA rank for the language model (0 disables LoRA)."""
+
+    use_backbone_lora: int = 0
+    """LoRA rank for the vision backbone (0 disables LoRA)."""
+
     tune_projector: bool = True
     """If True, fine-tune the multimodal projector layers that map vision/language features to a shared space."""
 

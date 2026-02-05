@@ -22,6 +22,8 @@ class Gr00tN1d6Config(PretrainedConfig):
     backbone_model_type: str = "eagle"
     model_revision: str | None = None
     tune_top_llm_layers: int = 4  # Number of top LLM layers to tune
+    use_llm_lora: int = 0  # LoRA rank for LLM (0 disables)
+    use_backbone_lora: int = 0  # LoRA rank for vision backbone (0 disables)
     backbone_embedding_dim: int = 2048  # project_to_dim
     tune_llm: bool = False
     tune_visual: bool = False
